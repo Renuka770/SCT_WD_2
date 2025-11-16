@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Stopwatch application">
+      <div class="head">
+        <div>
+          <h1>Stopwatch</h1>
+          <p class="subtitle">Start, pause, reset and record lap times. Keyboard: <strong>Space</strong>=Start/Pause, <strong>L</strong>=Lap, <strong>R</strong>=Reset</p>
+        </div>
+        <div class="meta" aria-hidden>
+          <div class="small">Precision: <strong>ms (1/1000s)</strong></div>
+        </div>
+      </div>
+
+      <div class="display">
+        <div class="timer" id="display">00:00.000</div>
+
+        <div class="controls" role="group" aria-label="stopwatch controls">
+          <button id="startPause" class="btn-start">Start</button>
+          <button id="lapBtn" class="btn-lap" disabled>Lap</button>
+          <button id="resetBtn" class="btn-reset" disabled>Reset</button>
+        </div>
+      </div>
+
+      <div class="laps">
+        <div class="laps-list" id="laps" aria-live="polite" aria-label="Lap times">
+          <div style="color:var(--muted); text-align:center; padding:18px">No laps yet — take one!</div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="color:var(--muted); font-size:13px; margin-bottom:8px"><strong>Recent Resets (last 5)</strong></div>
+          <div id="recentResets" style="background:var(--glass); padding:10px; border-radius:8px; min-height:80px; color:var(--muted); font-size:13px; overflow:auto">No resets yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

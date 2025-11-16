@@ -1,0 +1,46 @@
+:root{
+  --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#9aa4b2; --glass: rgba(255,255,255,0.03);
+  --success: #10b981; --danger:#ef4444;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; background:linear-gradient(180deg,#071029 0%, #081423 100%); color:#e6eef6}
+.wrap{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px}
+.card{width:100%; max-width:820px; background:linear-gradient(180deg,var(--card), #071022); border-radius:16px; padding:24px; box-shadow: 0 8px 30px rgba(2,6,23,0.6);}
+
+.head{display:flex; align-items:center; justify-content:space-between; gap:16px}
+h1{font-size:20px;margin:0}
+p.subtitle{color:var(--muted); margin:0; font-size:13px}
+
+.display{display:flex; align-items:center; gap:24px; margin-top:18px}
+.timer{font-variant-numeric:tabular-nums; font-size:56px; line-height:1; font-weight:600; letter-spacing:0.02em}
+.controls{display:flex; gap:12px; align-items:center}
+button{appearance:none; border:0; cursor:pointer; padding:10px 14px; border-radius:10px; font-weight:600}
+.btn-start{background:linear-gradient(90deg,var(--accent), #38bdf8); color:#051025}
+.btn-pause{background:var(--glass); color:var(--accent); border:1px solid rgba(6,182,212,0.12)}
+.btn-reset{background:transparent; color:var(--muted); border:1px dashed rgba(255,255,255,0.04)}
+.btn-lap{background:#112233; color:#dbeafe; border:1px solid rgba(255,255,255,0.03)}
+
+.meta{display:flex; gap:12px; align-items:center; color:var(--muted); margin-left:auto; font-size:13px}
+.small{font-size:13px; color:var(--muted)}
+
+.laps{margin-top:18px; display:grid; grid-template-columns:1fr 240px; gap:18px}
+.laps-list{background:var(--glass); padding:12px; border-radius:12px; min-height:160px; overflow:auto}
+.lap-item{display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:8px}
+.lap-item + .lap-item{margin-top:6px}
+.lap-index{color:var(--muted); margin-right:12px; font-weight:700}
+.fast{color:var(--success); font-weight:700}
+.slow{color:var(--danger); font-weight:700}
+
+.right-panel{background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:12px; border-radius:12px}
+.actions{display:flex; gap:8px; margin-top:8px}
+.input{width:100%; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit}
+
+footer.note{margin-top:16px; color:var(--muted); font-size:13px}
+
+@media (max-width:720px){
+  .display{flex-direction:column; align-items:flex-start}
+  .laps{grid-template-columns:1fr;}
+  .timer{font-size:40px}
+}
+/*
